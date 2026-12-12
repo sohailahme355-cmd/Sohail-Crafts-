@@ -765,6 +765,23 @@ select option{color:var(--ink);background:var(--surface)}
 .lab-card{scroll-margin-top:100px}
 .card-nav{flex-wrap:wrap;gap:8px}
 </style>
+<style id="featured-scroll-v1">
+#featured .featured-carousel{min-width:0;text-align:left}
+#featured #featGrid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 16px;overscroll-behavior-x:contain}
+#featured #featGrid::-webkit-scrollbar{display:none}
+#featured #featGrid .showcase-card{scroll-snap-align:start;grid-column:auto;min-width:0}
+#featured #featGrid .showcase-card:hover{transform:translateY(-3px)}
+#featured .featured-controls{display:flex;align-items:center;gap:12px;margin-top:8px}
+#featured .featured-progress{height:4px;background:var(--line);border-radius:20px;flex:1;overflow:hidden}
+#featured .featured-progress span{display:block;width:50%;height:100%;background:var(--orange);border-radius:20px;transform-origin:left}
+#featured .featured-position{font:500 .78rem var(--mono);color:var(--muted);white-space:nowrap}
+#featured .featured-controls button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;cursor:pointer;transition:background .2s,color .2s}
+#featured .featured-controls button:hover:not(:disabled){background:var(--orange);color:var(--on-orange)}
+#featured .featured-controls button:disabled{opacity:.35;cursor:default}
+#featured #featGrid:focus-visible,#featured .featured-controls button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media(max-width:760px){#featured #featGrid{grid-auto-columns:88%;gap:14px}#featured .featured-controls button{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){#featured #featGrid .showcase-card:hover{transform:none}}
+</style>
 </head>
 <body>
 
@@ -843,7 +860,7 @@ select option{color:var(--ink);background:var(--surface)}
       <div><div class="tag">Selected work</div><h2>Websites that look sharp and sell.</h2></div>
       <a class="btn btn-dark" href="#/work">All projects <span class="ar">→</span></a>
     </div>
-    <div class="work-intro"><p>Explore a selection of design concepts, from business websites to digital products.</p><span class="work-count">04 / FEATURED CONCEPTS</span></div><div class="work-grid showcase-grid" id="featGrid"></div>
+    <div class="work-intro"><p>Explore a selection of design concepts, from business websites to digital products.</p><span class="work-count">04 / FEATURED CONCEPTS</span></div><div class="featured-carousel" role="region" aria-label="Featured projects"><div class="work-grid showcase-grid" id="featGrid" tabindex="0" aria-label="Scrollable project cards"></div><div class="featured-controls"><div class="featured-progress" aria-hidden="true"><span></span></div><span class="featured-position" aria-live="polite">01 / 04</span><button type="button" id="featPrev" aria-label="Previous project">←</button><button type="button" id="featNext" aria-label="Next project">→</button></div></div>
   </div>
 </section>
 <section class="zz-sec zz-home">
@@ -1561,5 +1578,8 @@ route();
 })();
 </script>
 
+<script id="featured-scroll-script">
+(()=>{const rail=document.getElementById('featGrid'),prev=document.getElementById('featPrev'),next=document.getElementById('featNext');if(!rail||!prev||!next)return;const cards=()=>Array.from(rail.children);const step=()=>{const c=cards();return c.length>1?c[1].offsetLeft-c[0].offsetLeft:rail.clientWidth};const reduced=matchMedia('(prefers-reduced-motion: reduce)');function update(){if(!rail.clientWidth)return;const max=Math.max(0,rail.scrollWidth-rail.clientWidth),pos=Math.max(0,rail.scrollLeft),count=cards().length;prev.disabled=pos<3;next.disabled=pos>=max-3;const index=Math.min(count,Math.round(pos/Math.max(1,step()))+1);document.querySelector('.featured-position').textContent=String(index).padStart(2,'0')+' / '+String(count).padStart(2,'0');const bar=document.querySelector('.featured-progress span'),ratio=Math.min(1,rail.clientWidth/Math.max(1,rail.scrollWidth));bar.style.width=(ratio*100)+'%';bar.style.marginLeft=((max?Math.min(1,pos/max):0)*(1-ratio)*100)+'%'}function move(dir){rail.scrollBy({left:dir*step(),behavior:reduced.matches?'auto':'smooth'})}prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));rail.addEventListener('scroll',update,{passive:true});rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});addEventListener('resize',update);addEventListener('hashchange',()=>requestAnimationFrame(update));if('ResizeObserver'in window)new ResizeObserver(update).observe(rail);update()})();
+</script>
 </body>
 </html>
