@@ -721,6 +721,27 @@ select option{color:var(--ink);background:var(--surface)}
 .process-timeline li.is-current .process-icon,.process-card:hover .process-icon,.process-card:active .process-icon{background:var(--orange);color:var(--on-orange)}
 @media (max-width:720px){.steps.process-timeline{--rail-x:21px;gap:16px;margin-top:32px}.steps.process-timeline>li{grid-template-columns:42px minmax(0,1fr);column-gap:15px}.process-node{grid-column:1;width:36px;height:36px}.process-card,.process-timeline>li:nth-child(even) .process-card{grid-column:2;--entry-x:12px;padding:20px;border-radius:20px}.process-card::after,.process-timeline>li:nth-child(even) .process-card::after{left:-16px;right:auto;width:15px}.process-meta{margin-bottom:12px}.process-icon{width:38px;height:38px}.steps.process-timeline p{font-size:.93rem}}
 @media(prefers-reduced-motion:reduce){.steps.process-timeline *{transition:none!important;animation:none!important}.process-timeline.is-ready li:not(.is-revealed) .process-card{opacity:1;transform:none}}
+
+/* Compact process cards: desktop grid, mobile vertical timeline */
+.process-home,section#process{padding-block:clamp(56px,7vw,96px);scroll-margin-top:110px}
+.process-home h2,section#process h2{max-width:24ch;margin-inline:auto;font-size:clamp(2rem,4vw,3.5rem);line-height:1.12;text-wrap:balance}
+.steps.process-timeline{max-width:1120px;margin-top:36px;gap:20px}
+.process-card{padding:22px 24px;border-radius:20px}
+.steps.process-timeline p{line-height:1.55}
+.process-timeline.is-ready li:not(.is-revealed) .process-card{opacity:1;transform:none}
+@media(min-width:721px){
+.steps.process-timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.steps.process-timeline::before,.steps.process-timeline::after{display:none}
+.steps.process-timeline>li{display:flex;align-items:stretch;position:relative}
+.process-card,.process-timeline>li:nth-child(even) .process-card{width:100%;padding:24px;display:flex;flex-direction:column}
+.process-card::after,.process-timeline>li:nth-child(even) .process-card::after{display:none}
+.process-node{position:absolute;right:24px;bottom:20px;width:auto;height:auto;border:0;background:transparent!important;color:var(--orange)!important;box-shadow:none!important;font-size:1.1rem;opacity:.85}
+.process-meta{margin-bottom:18px}
+.steps.process-timeline p{padding-right:32px}
+.process-card:hover{transform:translateY(-3px)}
+}
+@media(max-width:720px){.steps.process-timeline{margin-top:26px;gap:14px}.process-card,.process-timeline>li:nth-child(even) .process-card{padding:18px}.process-home h2,section#process h2{font-size:clamp(1.9rem,7vw,2.65rem)}}
+@media(prefers-reduced-motion:reduce){.process-card:hover{transform:none}}
 </style>
 
 <style id="live-v6">
