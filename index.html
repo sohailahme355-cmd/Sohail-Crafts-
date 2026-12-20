@@ -785,6 +785,7 @@ select option{color:var(--ink);background:var(--surface)}
 @media(max-width:760px){#featured #featGrid{--slide:min(74vw,300px);padding-block:15px 20px}#featured #featGrid .showcase-content{padding:12px}}
 @media(prefers-reduced-motion:reduce){#featured #featGrid .showcase-card{transform:none;opacity:1}}
 </style>
+<link rel="stylesheet" href="trading-dashboard.css?v=1">
 </head>
 <body>
 
@@ -797,6 +798,7 @@ select option{color:var(--ink);background:var(--surface)}
   
   <a class="l" data-r="about" href="#/about">About</a>
   <a class="l" data-r="lab" href="#/lab">Try It Live</a>
+  <a class="l" data-r="trading" href="#/trading">Trading</a>
   <a class="l" data-r="faqs" href="#/faqs">FAQs</a>
   <a class="l" data-r="contact" href="#/contact">Contact</a>
   <a class="cta" href="#/contact">Start a project</a>
@@ -824,7 +826,7 @@ select option{color:var(--ink);background:var(--surface)}
     </div>
 
     <aside class="stage-card">
-      <div class="card-nav"><a href="#/work">Work</a><a href="#/about">About</a><a href="#/services">Services</a><a href="#/lab">Try It Live</a><a href="#/contact">Contact</a></div>
+      <div class="card-nav"><a href="#/work">Work</a><a href="#/about">About</a><a href="#/services">Services</a><a href="#/lab">Try It Live</a><a href="#/trading">Trading</a><a href="#/contact">Contact</a></div>
       <div class="hello">
         <h1 style="display:none">Sohail Crafts — Web Designer & Developer</h1>
         <h3>Hi, I’m <b>Sohail</b>.</h3>
@@ -850,6 +852,7 @@ select option{color:var(--ink);background:var(--surface)}
     <span>Business websites</span><span>Portfolio sites</span><span>Online stores</span><span>Landing pages</span><span>WordPress</span><span>React</span><span>UI design</span><span>SEO-ready</span>
   </div>
 </div>
+<section class="sc-trade" aria-labelledby="sc-home-trade-title"><div class="wrap"><div class="sc-trade-head"><div><div class="tag">Market analysis</div><h2 id="sc-home-trade-title">Explore the live markets.</h2><p>Select a market and timeframe to view its price chart and technical rating.</p></div><a class="sc-trade-open" href="#/trading">Open trading dashboard</a></div><div data-trading-terminal><p>Loading market tools… <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener noreferrer">View markets on TradingView</a>.</p></div><p class="sc-trade-risk">For informational use only. Market data availability and delay depend on the provider and exchange. Technical ratings are not personalized financial advice. This dashboard does not place trades.</p></div></section>
 <section class="statement">
   <div class="wrap">
     <div class="avail"><i></i>Available for new projects <em>·</em> Working with clients worldwide</div>
@@ -936,6 +939,7 @@ select option{color:var(--ink);background:var(--surface)}
 
 </div>
 
+<div class="page pad" id="p-trading"><section class="sc-trade" aria-labelledby="sc-full-trade-title"><div class="wrap"><div class="sc-trade-head"><div><div class="tag">Market analysis</div><h2 id="sc-full-trade-title">Trading dashboard</h2><p>Select a market and timeframe to view its price chart and technical rating.</p></div><a class="sc-trade-open" href="#/">Back to homepage</a></div><div data-trading-terminal><p>Loading market tools… <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener noreferrer">View markets on TradingView</a>.</p></div><p class="sc-trade-risk">For informational use only. Market data availability and delay depend on the provider and exchange. Technical ratings are not personalized financial advice. This dashboard does not place trades.</p></div></section></div>
 <div class="page pad" id="p-lab"><section class="live-lab"><div class="wrap"><div class="tag">Try it live / Interactive studio</div><h2>Ideas you can <em>interact with.</em></h2><p class="lead">Three browser-based tools. Explore the possibilities before starting your next project.</p><div class="lab-grid">
 <article class="lab-card" id="lab-estimate"><span class="lab-index">01 / PROJECT PLANNER</span><h3>Website cost estimator</h3><p>Choose a sample scope to see an illustrative estimate. For an actual quote, send your requirements.</p><label for="labPackage">Website package</label><select id="labPackage"><option value="Starter">Landing page — Starter</option><option value="Business">Business website</option><option value="Online store">Online store</option></select><div class="lab-output" aria-live="polite"><small>STARTING FROM · USD</small><strong id="labPrice">$150</strong><small id="labScope">One-page responsive website.</small></div><a class="btn btn-dark" id="labQuote" href="https://wa.me/923049631490" target="_blank" rel="noopener noreferrer">Discuss this estimate on WhatsApp</a></article>
 <article class="lab-card" id="lab-contrast"><span class="lab-index">02 / DESIGN TOOL</span><h3>Color contrast checker</h3><p>Pick two colors and check the contrast for normal and large text.</p><div class="lab-colors"><div><label for="labFg">Text color</label><input type="color" id="labFg" value="#241b16"></div><div><label for="labBg">Background</label><input type="color" id="labBg" value="#faf7f2"></div></div><div class="lab-sample" id="labSample"><b>Design with clarity.</b><br>Good contrast makes every word easier to read.</div><div class="lab-output" aria-live="polite"><small>CONTRAST RATIO</small><strong id="labRatio">—</strong><small id="labStatus"></small></div></article>
@@ -1439,6 +1443,7 @@ const TITLES = {
   services:'Services — Sohail Crafts',
   pricing:'Pricing — Sohail Crafts',
   lab:'Try It Live — Sohail Crafts',
+  trading:'Trading Dashboard — Sohail Crafts',
   about:'About — Sohail Crafts',
   contact:'Contact — Sohail Crafts',
   resume:'Résumé — Sohail Crafts',
@@ -1584,5 +1589,6 @@ route();
 <script id="featured-scroll-script">
 (()=>{const rail=document.getElementById('featGrid'),prev=document.getElementById('featPrev'),next=document.getElementById('featNext');if(!rail||!prev||!next)return;const originals=Array.from(rail.children),n=originals.length;if(!n)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)');const clone=c=>{const a=c.cloneNode(true);a.dataset.loopClone='true';a.setAttribute('aria-hidden','true');a.tabIndex=-1;return a};if(n>1){rail.prepend(...originals.map(clone));rail.append(...originals.map(clone))}const list=Array.from(rail.children);let active=n>1?n:0,frame=0,settle=0,paused=false,visible=false,initialized=false,drag=false;const center=c=>c.offsetLeft+c.offsetWidth/2;const target=i=>center(list[i])-rail.clientWidth/2;function jump(i){const snap=rail.style.scrollSnapType;rail.style.scrollSnapType='none';rail.scrollTo({left:target(i),behavior:'instant'});rail.style.scrollSnapType=snap;active=i}function paint(){frame=0;if(!rail.clientWidth)return;if(!initialized){initialized=true;jump(active)}const mid=rail.scrollLeft+rail.clientWidth/2;let nearest=Infinity;list.forEach((c,i)=>{const d=(center(c)-mid)/Math.max(1,c.offsetWidth),a=Math.min(4,Math.abs(d));if(Math.abs(d)<nearest){nearest=Math.abs(d);active=i}c.style.setProperty('--cover-angle',(-Math.sign(d)*Math.min(34,a*23))+'deg');c.style.setProperty('--cover-scale',String(1-Math.min(.33,a*.14)));c.style.setProperty('--cover-opacity',String(1-Math.min(.66,a*.25)));c.style.setProperty('--cover-shift',(-Math.sign(d)*Math.min(100,a*c.offsetWidth*.22))+'px');c.style.setProperty('--cover-z',String(100-Math.round(a*20)))});list.forEach((c,i)=>c.classList.toggle('is-center',i===active))}function schedule(){if(!frame)frame=requestAnimationFrame(paint)}function normalize(){if(n<2||drag)return;if(active<n)jump(active+n);else if(active>=2*n)jump(active-n);schedule()}function go(dir){if(n<2||!rail.clientWidth)return;normalize();rail.scrollTo({left:target(Math.max(0,Math.min(list.length-1,active+dir))),behavior:reduced.matches?'instant':'smooth'})}rail.addEventListener('scroll',()=>{schedule();clearTimeout(settle);settle=setTimeout(normalize,180)},{passive:true});prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));rail.addEventListener('keydown',e=>{if(e.target===rail&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});rail.addEventListener('click',e=>{const c=e.target.closest('.showcase-card');if(c&&!c.classList.contains('is-center')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();rail.scrollTo({left:target(list.indexOf(c)),behavior:reduced.matches?'instant':'smooth'})}});const region=rail.closest('.featured-carousel');region.addEventListener('mouseenter',()=>paused=true);region.addEventListener('mouseleave',()=>paused=false);rail.addEventListener('pointerdown',()=>drag=true);addEventListener('pointerup',()=>{drag=false});addEventListener('pointercancel',()=>{drag=false});if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:.2}).observe(rail);else visible=true;function resize(){if(rail.clientWidth){if(initialized)jump(active);schedule()}}addEventListener('resize',resize);addEventListener('hashchange',()=>requestAnimationFrame(resize));if('ResizeObserver'in window)new ResizeObserver(resize).observe(rail);setInterval(()=>{if(visible&&!paused&&!drag&&!document.hidden&&!reduced.matches&&!region.contains(document.activeElement))go(1)},2800);prev.disabled=next.disabled=n<2;const count=document.querySelector('#featured .work-count');if(count)count.textContent=String(n).padStart(2,'0')+' / FEATURED CONCEPTS';schedule()})();
 </script>
+<script src="trading-dashboard.js?v=1" defer></script>
 </body>
 </html>
